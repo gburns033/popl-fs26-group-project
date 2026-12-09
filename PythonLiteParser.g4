@@ -5,21 +5,41 @@ options {
 }
 
 program
-    : (stmt? NEWLINE)* stmt? EOF
+    : (NEWLINE | stmt)* EOF
     ;
 
 stmt
+    : simpleStmt NEWLINE
+    | compoundStmt
+    ;
+
+simpleStmt
     : assignment
-    | ifStmt
+    ;
+
+compoundStmt
+    : ifStmt
+    | whileStmt
+    | forStmt
     ;
 
 ifStmt
-    : IF expression COLON block (NEWLINE ELIF expression COLON block)* (NEWLINE ELSE COLON block)?
+    : IF expression COLON block (ELIF expression COLON block)* (ELSE COLON block)?
     ;
 
-// the body of an if or elif or else
+whileStmt
+    : WHILE expression COLON block
+    ;
+
+forStmt
+    : FOR NAME IN expression COLON block
+    ;
+
+// the body of an if, elif, else, while or for: either one statement on the
+// same line, or indented lines that may hold more blocks
 block
-    : (INDENTED_NEWLINE assignment)+
+    : simpleStmt NEWLINE
+    | NEWLINE INDENT stmt+ DEDENT
     ;
 
 assignment
@@ -62,9 +82,14 @@ atom
     | STRING
     | TRUE
     | FALSE
+    | functionCall
     | NAME
     | listLiteral
     | LPAREN expression RPAREN
+    ;
+
+functionCall
+    : NAME LPAREN (expression (COMMA expression)*)? RPAREN
     ;
 
 listLiteral
