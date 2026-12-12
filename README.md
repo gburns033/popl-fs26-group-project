@@ -28,21 +28,21 @@ We used PythonLiteLexer.g4 and PythonLiteParser.g4 to create the lexer and parse
 2. Open the terminal in the project folder.
 3. Generate and compile the lexer and parser.
 
-- Compile:
+Compile:
 ```cmd
 javac -cp "antlr-4.13.2-complete.jar" -d out out\*.java
 ```
 
 5. Run the parser with one of the sample Python files.
 
-- Run parser (replace "REPLACEME.py" with the test you want to run):
+Run parser (replace "REPLACEME.py" with the test you want to run):
 ```cmd
 java -cp "antlr-4.13.2-complete.jar;out" org.antlr.v4.gui.TestRig PythonLite program -tree tests/REPLACEME.py
 ```
 
 7. Check the generated parse tree or syntax errors.
 
-- Display parse tree:
+Display parse tree:
 ```cmd
 java -cp "antlr-4.13.2-complete.jar;out" org.antlr.v4.gui.TestRig PythonLite program -gui tests/REPLACEME.py
 ```
