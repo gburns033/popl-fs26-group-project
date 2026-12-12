@@ -22,7 +22,7 @@ We used PythonLiteLexer.g4 and PythonLiteParser.g4 to create the lexer and parse
 - ANTLR 4.13.2
 - Terminal
 
-## How to Run
+## How to Run (Windows)
 
 1. Download ANTLR 4.13.2.
 2. Open the terminal in the project folder.
